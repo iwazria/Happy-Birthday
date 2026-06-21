@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>🎂 18th Birthday, my love</title>
+  <style>
+    /* ----- RESET & GLOBAL ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    .screen {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: opacity 0.5s ease-in-out;
+      overflow-y: auto;
+      padding: 1.5rem;
+    }
+
+    /* ----- COLOUR PALETTE (from image) ----- */
+    :root {
+      --navy: #2F4156;
+      --teal: #567C8D;
+      --beige: #F5F8E8;
+      --sky: #C8D9E6;
+      --white: #FFFFFF;
+    }
+
+    #cakeScreen {
+      background: radial-gradient(circle at 30% 20%, var(--beige), #e8eede);
+      z-index: 30;
+    }
+
+    #meanScreen {
+      background: linear-gradient(145deg, var(--sky), #b8cde0, var(--beige));
+      z-index: 20;
+    }
+
+    #secretScreen {
+      background: linear-gradient(135deg, var(--beige), #eaf0e0, var(--sky));
+      z-index: 15;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ----- CAKE SCREEN ----- */
+    .cake-container {
+      text-align: center;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(16px);
+      border-radius: 4rem;
+      padding: 2rem 2rem 2.5rem;
+      box-shadow: 0 25px 40px rgba(47, 65, 86, 0.2);
+      max-width: 550px;
+      width: 90%;
+      border: 1px solid var(--sky);
+    }
+
+    .cake-animation {
+      margin: 1rem 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+    }
+
+    .cake-layer {
+      background: #f7c873;
+      width: 200px;
+      height: 55px;
+      border-radius: 20px 20px 12px 12px;
+      box-shadow: 0 8px 0 #b97f3a;
+    }
+
+    .cake-top {
+      background: #ffdd99;
+      width: 180px;
+      height: 45px;
+      border-radius: 30px 30px 15px 15px;
+      margin-bottom: -10px;
+      box-shadow: 0 5px 0 #e0a45e;
+    }
+
+    .candle {
+      width: 18px;
+      height: 55px;
+      background: linear-gradient(135deg, #f4a261, #e76f51);
+      margin-top: -35px;
+      margin-bottom: 5px;
+      border-radius: 20px 20px 6px 6px;
+      position: relative;
+      animation: flicker 0.15s infinite alternate;
+    }
+
+    .flame {
+      width: 16px;
+      height: 28px;
+      background: radial-gradient(orange, #ffb347, #ffd966);
+      border-radius: 50% 50% 30% 30%;
+      position: absolute;
+      top: -26px;
+      left: 1px;
+      animation: blaze 0.2s infinite alternate;
+    }
+
+    @keyframes flicker {
+      0% { opacity: 0.95; transform: scaleY(1);}
+      100% { opacity: 1; transform: scaleY(1.02);}
+    }
+
+    @keyframes blaze {
+      0% { transform: scale(1); background: #ff8c42; }
+      100% { transform: scale(1.08); background: #ffc300; }
+    }
+
+    .birthday-text {
+      font-size: 2.4rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--navy), var(--teal));
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin: 1rem 0 0.5rem;
+    }
+
+    .reveal-btn {
+      background: var(--teal);
+      border: none;
+      color: var(--white);
+      font-size: 1.1rem;
+      font-weight: bold;
+      padding: 12px 28px;
+      border-radius: 60px;
+      margin-top: 1.5rem;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #3b5f6e;
+      transition: 0.07s linear;
+    }
+
+    .reveal-btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #3b5f6e;
+    }
+
+    /* ----- MAIN PAGE (SWEET + PLAYFUL) ----- */
+    .mean-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      max-width: 750px;
+      width: 100%;
+      border-radius: 2.5rem;
+      box-shadow: 0 20px 35px rgba(47, 65, 86, 0.15);
+      padding: 2rem 1.8rem 2.8rem;
+      text-align: center;
+      border: 1px solid var(--sky);
+    }
+
+    .mean-card .birthday-icon {
+      font-size: 3.5rem;
+      filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.05));
+    }
+
+    .mean-card h1 {
+      font-size: 2.2rem;
+      color: var(--navy);
+      font-weight: 800;
+    }
+
+    .age-badge {
+      background: var(--sky);
+      color: var(--navy);
+      padding: 0.3rem 1.4rem;
+      border-radius: 60px;
+      display: inline-block;
+      margin-bottom: 1.5rem;
+      font-weight: bold;
+    }
+
+    .countdown-box {
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 2rem;
+      padding: 1.5rem 1rem;
+      margin: 1rem 0;
+      border: 1px solid var(--sky);
+    }
+
+    .timer-title {
+      color: var(--navy);
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    .timer {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .time-unit {
+      background: var(--beige);
+      padding: 0.7rem 0.8rem;
+      min-width: 80px;
+      border-radius: 1.5rem;
+      border-bottom: 3px solid var(--teal);
+    }
+
+    .time-number {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--navy);
+      font-family: monospace;
+    }
+
+    .time-label {
+      font-size: 0.7rem;
+      color: var(--teal);
+    }
+
+    .birthday-message {
+      background: var(--beige);
+      padding: 1.2rem;
+      border-radius: 2rem;
+      margin: 1rem 0;
+      color: var(--navy);
+      border-left: 6px solid var(--teal);
+      font-style: italic;
+    }
+
+    .wishes-gallery {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.7rem;
+      margin: 1.2rem 0;
+    }
+
+    .wish-card {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 0.6rem 1.2rem;
+      border-radius: 3rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--navy);
+      border: 1px solid var(--sky);
+    }
+
+    .floating-btn {
+      background: var(--teal);
+      border: none;
+      color: var(--white);
+      font-weight: bold;
+      padding: 0.8rem 1.5rem;
+      border-radius: 60px;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #3b5f6e;
+      transition: 0.07s linear;
+      margin: 0 0.4rem;
+    }
+
+    .floating-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #3b5f6e;
+    }
+
+    .special-note {
+      font-size: 0.8rem;
+      margin-top: 1rem;
+      color: var(--navy);
+      background: var(--beige);
+      display: inline-block;
+      padding: 0.4rem 1rem;
+      border-radius: 50px;
+    }
+
+    /* ----- SECRET MESSAGE PAGE ----- */
+    .secret-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      max-width: 650px;
+      width: 100%;
+      border-radius: 2.5rem;
+      padding: 2rem;
+      box-shadow: 0 25px 40px rgba(47, 65, 86, 0.1);
+      text-align: center;
+      border: 1px solid var(--sky);
+    }
+
+    .secret-card h2 {
+      color: var(--navy);
+      margin-bottom: 0.5rem;
+      font-size: 1.8rem;
+    }
+
+    .secret-subtitle {
+      color: var(--teal);
+      margin-bottom: 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    .secret-message-box {
+      background: var(--beige);
+      border: 2px solid var(--sky);
+      border-radius: 1.8rem;
+      padding: 1.8rem;
+      min-height: 250px;
+      font-size: 1.1rem;
+      font-family: 'Segoe UI', 'Georgia', serif;
+      line-height: 1.6;
+      color: var(--navy);
+      text-align: left;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+
+    .secret-message-box p {
+      margin-bottom: 0.8rem;
+    }
+
+    .back-to-roast-btn {
+      background: var(--teal);
+      border: none;
+      padding: 0.7rem 1.8rem;
+      border-radius: 40px;
+      font-weight: bold;
+      color: var(--white);
+      cursor: pointer;
+      margin-top: 1.5rem;
+      font-size: 1rem;
+    }
+
+    footer {
+      font-size: 0.65rem;
+      margin-top: 1rem;
+      opacity: 0.7;
+      color: var(--navy);
+    }
+
+    @media (max-width: 550px) {
+      .mean-card, .secret-card { padding: 1.5rem; margin: 1rem; }
+      .time-number { font-size: 1.4rem; }
+      .time-unit { min-width: 65px; }
+      .secret-message-box { font-size: 1rem; padding: 1.2rem; }
+    }
+
+    /* audio player */
+    .audio-wrapper {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 999;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 8px 14px;
+      border-radius: 40px;
+      backdrop-filter: blur(4px);
+      border: 1px solid var(--sky);
+      box-shadow: 0 4px 12px rgba(47, 65, 86, 0.15);
+    }
+    .audio-wrapper audio {
+      width: 100%;
+      max-width: 250px;
+      border-radius: 40px;
+      display: block;
+    }
+    @media (max-width: 550px) {
+      .audio-wrapper {
+        bottom: 12px;
+        right: 12px;
+        padding: 6px 10px;
+      }
+      .audio-wrapper audio {
+        max-width: 180px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- SCREEN 1: CAKE -->
+<div id="cakeScreen" class="screen">
+  <div class="cake-container">
+    <div class="cake-animation" id="cakeAnim">
+      <div class="candle"><div class="flame"></div></div>
+      <div class="cake-layer cake-top"></div>
+      <div class="cake-layer"></div>
+      <div class="cake-layer"></div>
+    </div>
+    <div class="birthday-text">HAPPY 18TH</div>
+    <div style="margin: 0.5rem 0; font-size: 1.1rem; color: var(--teal);">for the girl who's finally legal 🌸</div>
+    <button class="reveal-btn" id="revealMeanBtn">Open your surprise</button>
+    <p style="margin-top: 1rem; font-size: 0.7rem; color: var(--teal);">(tap the cake for sparkles ✨)</p>
+  </div>
+</div>
+
+<!-- SCREEN 2: SWEET + PLAYFUL "LEGAL ADULT" -->
+<div id="meanScreen" class="screen hidden">
+  <div class="mean-card">
+    <div class="birthday-icon">🥳</div>
+    <h1>18, huh?</h1>
+    <div class="age-badge">officially a legal adult</div>
+
+    <div class="countdown-box">
+      <div class="timer-title" id="timerLabel">counting down to the big 1-8</div>
+      <div class="timer">
+        <div class="time-unit"><div class="time-number" id="days">00</div><div class="time-label">Days</div></div>
+        <div class="time-unit"><div class="time-number" id="hours">00</div><div class="time-label">Hours</div></div>
+        <div class="time-unit"><div class="time-number" id="minutes">00</div><div class="time-label">Minutes</div></div>
+        <div class="time-unit"><div class="time-number" id="seconds">00</div><div class="time-label">Seconds</div></div>
+      </div>
+    </div>
+
+    <div class="birthday-message" id="birthdayMsg">
+      So... you're 18 now. A legal adult. Should I be scared or what? 😏
+    </div>
+
+    <div class="wishes-gallery" id="wishesContainer">
+      <div class="wish-card">18 and absolutely radiant</div>
+      <div class="wish-card">you make my world brighter</div>
+      <div class="wish-card">the most beautiful soul</div>
+      <div class="wish-card">here's to many more years with you</div>
+    </div>
+
+    <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+      <button class="floating-btn" id="surpriseBtn">🌹 more love</button>
+      <button class="floating-btn" id="openSecretBtn">💌 secret letter</button>
+    </div>
+    <div class="special-note" id="noteText">you are my favorite person, always</div>
+    <footer>made with all my heart for you</footer>
+  </div>
+</div>
+
+<!-- SCREEN 3: SECRET MESSAGE (SWEET + PLAYFUL) -->
+<div id="secretScreen" class="screen hidden">
+  <div class="secret-card">
+    <h2>💌 For my dearest</h2>
+    <div class="secret-subtitle">a little letter from me to you</div>
+    <div class="secret-message-box" id="secretMessageBox">
+      <p>My love,</p>
+      <p>sometimes i think 
+      <p>if i could crawl into your ribcage and make a home there,
+      <p>i still wouldn't feel close enough.
+      <p>i just don't know what to do with the fact that being near you only makes me want to be nearer.
+      <p>that talking with you only makes me miss it more.
+      <p>that every piece of you i learn only reminds me how much i don't know.
+      <p>i don't think i've ever left you without wishing i'd stayed longer.
+      <p>sometimes i wonder
+      <p>if there is any amount of you that would ever feel like enough.<br>❤️</p>
+    </div>
+    <button class="back-to-roast-btn" id="backToMeanFromSecret">← back to the celebration</button>
+    <footer>you don't even realise how much i love you</footer>
+  </div>
+</div>
+
+<!-- AUDIO PLAYER (Lover Girl by Laufey) -->
+<div class="audio-wrapper">
+  <audio controls loop id="bgAudio">
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+  </audio>
+</div>
+
+<script>
+  (function() {
+    // --- BIRTHDAY: June 22, 2026 at 00:00 Iraq Time (UTC+3) ---
+    // Iraq is UTC+3, so midnight UTC+3 = 21:00 UTC on June 21
+    const BIRTHDAY_TIMESTAMP = Date.UTC(2026, 5, 21, 21, 0, 0); // June 21 2026, 21:00 UTC = June 22 00:00 UTC+3
+
+    const daysSpan = document.getElementById('days');
+    const hoursSpan = document.getElementById('hours');
+    const minutesSpan = document.getElementById('minutes');
+    const secondsSpan = document.getElementById('seconds');
+    const timerLabel = document.getElementById('timerLabel');
+    const birthdayMsgDiv = document.getElementById('birthdayMsg');
+    const noteTextSpan = document.getElementById('noteText');
+    const surpriseBtn = document.getElementById('surpriseBtn');
+    const wishesContainer = document.getElementById('wishesContainer');
+    const openSecretBtn = document.getElementById('openSecretBtn');
+
+    // --- SWEET + PLAYFUL WISHES (with "legal adult" jokes) ---
+    const sweetWishes = [
+      "18 and egal guess you can have wild dreams now 🌸",
+      "You're a legal adult now… should I be scared? 😏",
+      "Happy 18th, you can be black head character to my light head ones",
+      "You make my world brighter every day.",
+      "I love you so much i can't even convey that in words💖",
+      "So blessed to have you in my life.",
+      "You're not just beautiful, you're magic.",
+      "Every day with you is a gift.",
+      "18 and already stealing hearts.",
+      "You make the world sweeter.",
+      "I'm so proud of you, my love.",
+      "Legal adult? Still my baby 💕",
+    ];
+
+    function getRandomSweetWish() {
+      return sweetWishes[Math.floor(Math.random() * sweetWishes.length)];
+    }
+
+    function addSweetWish() {
+      const text = getRandomSweetWish();
+      const card = document.createElement('div');
+      card.className = 'wish-card';
+      card.textContent = text;
+      wishesContainer.appendChild(card);
+      setTimeout(() => {
+        if(card.parentNode) {
+          card.style.opacity = '0.4';
+          card.style.transition = '0.3s';
+          setTimeout(() => card.remove(), 500);
+        }
+      }, 7000);
+    }
+
+    // --- CONFETTI (sparkles) ---
+    function createConfetti() {
+      const icons = ['🌸', '🌷', '✨', '💖', '🦋', '🌺', '⭐'];
+      for (let i = 0; i < 30; i++) {
+        const conf = document.createElement('div');
+        const randIcon = icons[Math.floor(Math.random() * icons.length)];
+        conf.textContent = randIcon;
+        conf.style.position = 'fixed';
+        conf.style.left = Math.random() * 100 + '%';
+        conf.style.top = '-30px';
+        conf.style.fontSize = (Math.random() * 24 + 16) + 'px';
+        conf.style.pointerEvents = 'none';
+        conf.style.zIndex = '9999';
+        conf.style.opacity = '0.8';
+        document.body.appendChild(conf);
+        conf.animate([
+          { transform: 'translateY(0px) rotate(0deg)', opacity: 0.9 },
+          { transform: `translateY(${window.innerHeight + 100}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+        ], { duration: 1400 + Math.random() * 700, easing: 'cubic-bezier(0.3,0.9,0.5,1)' }).onfinish = () => conf.remove();
+      }
+    }
+
+    // surprise button
+    if (surpriseBtn) {
+      surpriseBtn.addEventListener('click', () => {
+        addSweetWish();
+        createConfetti();
+        const originalNote = noteTextSpan.textContent;
+        noteTextSpan.textContent = "you just made my heart skip 💓";
+        setTimeout(() => { if(noteTextSpan) noteTextSpan.textContent = originalNote; }, 2500);
+      });
+    }
+
+    // --- COUNTDOWN ---
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = BIRTHDAY_TIMESTAMP - now;
+
+      if (diff <= 0) {
+        if (daysSpan) daysSpan.textContent = '00';
+        if (hoursSpan) hoursSpan.textContent = '00';
+        if (minutesSpan) minutesSpan.textContent = '00';
+        if (secondsSpan) secondsSpan.textContent = '00';
+        if (timerLabel) timerLabel.textContent = "IT'S YOUR 18TH, LOVE! 🎉";
+        if (birthdayMsgDiv) birthdayMsgDiv.innerHTML = "You're 18 today! A legal adult. Should I be scared? (Just kidding, you're still my baby) 💖";
+        if (noteTextSpan) noteTextSpan.textContent = "you xy chromosome you better behave";
+        if (!window._birthdayFlag) {
+          window._birthdayFlag = true;
+          const specialWish = document.createElement('div');
+          specialWish.className = 'wish-card';
+          specialWish.style.background = "var(--sky)";
+          specialWish.textContent = "HAPPY 18TH, MY LOVE! 🌷";
+          wishesContainer.prepend(specialWish);
+          addSweetWish();
+          createConfetti();
+        }
+        return;
+      }
+
+      const daysLeft = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hoursLeft = Math.floor((diff % (86400000)) / 3600000);
+      const minutesLeft = Math.floor((diff % 3600000) / 60000);
+      const secondsLeft = Math.floor((diff % 60000) / 1000);
+
+      if (daysSpan) daysSpan.textContent = daysLeft < 10 ? '0' + daysLeft : daysLeft;
+      if (hoursSpan) hoursSpan.textContent = hoursLeft < 10 ? '0' + hoursLeft : hoursLeft;
+      if (minutesSpan) minutesSpan.textContent = minutesLeft < 10 ? '0' + minutesLeft : minutesLeft;
+      if (secondsSpan) secondsSpan.textContent = secondsLeft < 10 ? '0' + secondsLeft : secondsLeft;
+
+      // dynamic sweet + playful messages
+      if (daysLeft <= 3 && daysLeft > 0) {
+        if (timerLabel) timerLabel.textContent = "only 3 days left! 💕";
+        if (birthdayMsgDiv) birthdayMsgDiv.innerHTML = `${daysLeft} days until you turn 18 — the world gets brighter (and more legal).`;
+      } else if (daysLeft <= 14 && daysLeft > 3) {
+        if (timerLabel) timerLabel.textContent = "two weeks until your special day";
+        if (birthdayMsgDiv) birthdayMsgDiv.innerHTML = "counting down to celebrating you, my love.";
+      } else if (daysLeft <= 45 && daysLeft > 14) {
+        if (timerLabel) timerLabel.textContent = "so excited for your birthday!";
+        if (birthdayMsgDiv) birthdayMsgDiv.innerHTML = "Every day with you is a gift. Can't wait for the big 1-8!";
+      } else {
+        if (timerLabel) timerLabel.textContent = "counting down to your beautiful day";
+        if (birthdayMsgDiv) birthdayMsgDiv.innerHTML = "You are the most wonderful person I know. Happy almost-18th!";
+      }
+
+      if (daysLeft === 1 && noteTextSpan) {
+        noteTextSpan.textContent = "TOMORROW IS YOUR DAY, MY LOVE! 🌷";
+      } else if (daysLeft === 0 && diff > 0 && noteTextSpan) {
+        noteTextSpan.textContent = "it's almost here! you're turning 18 ✨";
+      }
+    }
+
+    let countdownInterval = null;
+
+    function startCountdown() {
+      if (countdownInterval) clearInterval(countdownInterval);
+      updateCountdown();
+      countdownInterval = setInterval(updateCountdown, 1000);
+    }
+
+    // --- SCREEN TRANSITIONS ---
+    const cakeScreen = document.getElementById('cakeScreen');
+    const meanScreen = document.getElementById('meanScreen');
+    const secretScreen = document.getElementById('secretScreen');
+    const revealBtn = document.getElementById('revealMeanBtn');
+    const backToMeanFromSecret = document.getElementById('backToMeanFromSecret');
+
+    function showScreen(screenToShow) {
+      cakeScreen.classList.add('hidden');
+      meanScreen.classList.add('hidden');
+      secretScreen.classList.add('hidden');
+      screenToShow.classList.remove('hidden');
+    }
+
+    if (revealBtn) {
+      revealBtn.addEventListener('click', () => {
+        showScreen(meanScreen);
+        startCountdown();
+        setTimeout(() => { addSweetWish(); createConfetti(); }, 300);
+      });
+    }
+
+    if (openSecretBtn) {
+      openSecretBtn.addEventListener('click', () => {
+        showScreen(secretScreen);
+      });
+    }
+
+    if (backToMeanFromSecret) {
+      backToMeanFromSecret.addEventListener('click', () => {
+        showScreen(meanScreen);
+        if (countdownInterval) clearInterval(countdownInterval);
+        startCountdown();
+      });
+    }
+
+    // --- CAKE SPARKLES ---
+    const cakeAnim = document.getElementById('cakeAnim');
+    if (cakeAnim) {
+      cakeAnim.addEventListener('click', () => {
+        for (let i = 0; i < 30; i++) {
+          const spark = document.createElement('div');
+          spark.textContent = '✨';
+          spark.style.position = 'fixed';
+          spark.style.left = Math.random() * 100 + '%';
+          spark.style.top = Math.random() * 80 + 10 + '%';
+          spark.style.fontSize = (Math.random() * 18 + 12) + 'px';
+          spark.style.pointerEvents = 'none';
+          spark.style.zIndex = '999';
+          document.body.appendChild(spark);
+          spark.animate([
+            { transform: 'scale(0) rotate(0deg)', opacity: 1 },
+            { transform: 'scale(1.5) rotate(180deg)', opacity: 0 }
+          ], { duration: 700, easing: 'ease-out' }).onfinish = () => spark.remove();
+        }
+      });
+    }
+
+    // --- AUTO-PLAY BACKGROUND AUDIO (Lover Girl by Laufey) ---
+    const audio = document.getElementById('bgAudio');
+    if (audio) {
+      audio.volume = 0.5;
+      // Attempt to play on user interaction
+      const playAudio = () => {
+        if (audio.paused) {
+          audio.play().catch(() => {});
+        }
+      };
+      document.addEventListener('click', playAudio, { once: true });
+      document.addEventListener('touchstart', playAudio, { once: true });
+      // Also try on reveal
+      if (revealBtn) {
+        revealBtn.addEventListener('click', () => {
+          setTimeout(playAudio, 200);
+        });
+      }
+    }
+
+    console.log("💖 Ready for the sweetest 18th! Edit the secret message inside the #secretMessageBox.");
+  })();
+</script>
+</body>
+</html>
